@@ -1,7 +1,7 @@
 'use strict';
-const CACHE='sw-watchlog-'+new URL(self.registration.scope).pathname+'-20261214-r2';
+const CACHE='sw-watchlog-'+new URL(self.registration.scope).pathname+'-20261214-r3';
 const ASSETS=['./','./index.html','./app.js','./catalog.json','./manifest.webmanifest','./icon.png','./icon-512.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sw-watchlog-'+new URL(self.registration.scope).pathname+'-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url),scope=new URL(self.registration.scope);
