@@ -99,7 +99,7 @@ $('file').onchange=async()=>{
  const raw=f.size<=2e6?JSON.parse(await f.text()):null;if(raw?.app!==APP||raw.version!==1||!object(raw.records))throw Error('file');
  const entries=sanitize(raw.records), next={...entries,...saved};
  for(const [key,r] of Object.entries(entries))if(saved[key])next[key]={checked:r.checked||saved[key].checked,date:saved[key].date||r.date};
- if(confirm('今ある記録を残し、バックアップから追加しますか？')&&persist(next)){counts();notice('記録を読み込みました')}
+ if(confirm('今ある記録を残し、バックアップから追加しますか？')&&persist(next)){render();notice('記録を読み込みました')}
  }catch{notice('STARWARS手帳のバックアップを読み込めませんでした')}
 };
 async function init(){
